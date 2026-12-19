@@ -123,7 +123,7 @@ function explodeBomb(x,y){
  booms.push({x,y,life:.6,max:.6});burst(x,y);sfx.boom();
  let n=0;
  rivals.forEach(b=>{if(Math.hypot(b.x-x,b.y-y)<BOMB.radius+b.r){b.stun=BOMB.stun;b.bag=0;b.target=null;b.route=[];b.think=.3;n++}});
- if(n){sfx.stun();$('status').textContent='폭탄 명중! AI '+n+'명 기절 😵 ('+BOMB.stun+'초, 들고 있던 음식도 떨어뜨렸어요)'}
+ if(n){sfx.stun();$('status').textContent='폭탄 명중! AI '+n+'명 기절 빰바밤 😵 ('+BOMB.stun+'초, 들고 있던 음식도 떨어뜨렸어요)'}
  else $('status').textContent='폭탄이 빗나갔어요. AI 가까이에서 터뜨려 보세요!';
 }
 let sparks=[];
