@@ -117,7 +117,7 @@ function fireBomb(){
  ensureAudio();
  const a=Math.atan2(mouse.y-player.y,mouse.x-player.x);
  bombs.push({x:player.x+Math.cos(a)*18,y:player.y+Math.sin(a)*18,vx:Math.cos(a)*BOMB.speed,vy:Math.sin(a)*BOMB.speed,life:BOMB.life,spin:0,tick:0});
- bombCD=BOMB.cd;sfx.throwBomb();$('status').textContent='폭탄 발사! 💣';updateUI();
+ bombCD=BOMB.cd;sfx.throwBomb();$('status').textContent='폭탄 발사! 빰빰💣';updateUI();
 }
 function explodeBomb(x,y){
  booms.push({x,y,life:.6,max:.6});burst(x,y);sfx.boom();
