@@ -1,6 +1,6 @@
 """Busan Food Rivals – 학교 심화 프로젝트 (폭탄 기능 추가판: Space/우클릭으로 폭탄 발사 → AI 기절).
 기존 main.py의 Streamlit + Canvas, 연속 이동, 충돌, AI, 라운드 구조를 바탕으로
-부산 향토 음식과 에너지 펄스 표적 미션을 결합한 게임입니다.
+부산 향토 음식과 에너지 펄스 표적 미션을 결합한 게임입니다. designed by 소연 지인 하늘 예준
 """
 import streamlit as st
 import streamlit.components.v1 as components
