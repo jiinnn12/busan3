@@ -93,7 +93,7 @@ let mouse={x:450,y:270,active:false},pulses=[],mark=null,shotCD=0,aiming=false,l
 let bagRender='',m=0,h=0,sk=0,player, rivals, walls=[],foods=[],state='lobby',round=1,winCount=0,loseCount=0,points=[0,0],roundTime=65,lastTime=0,keys={},paused=false,learned=new Set(),lastFact='',delivery=0,pressDeliver=false;
 
 /* ===== 사운드 (WebAudio 합성음, 외부 파일 불필요) ===== */
-let AC=null,muted=false;
+let AC=null,muted=false;;
 function ensureAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
 function snd(f,d=.1,type='sine',v=.05,slide=0,delay=0){if(muted||!AC)return;try{const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
 function noise(d=.5,v=.2,fc=900,delay=0){if(muted||!AC)return;try{const n=Math.floor(AC.sampleRate*d),buf=AC.createBuffer(1,n,AC.sampleRate),a=buf.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource();s.buffer=buf;const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=fc;const g=AC.createGain(),t=AC.currentTime+delay;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(t)}catch(e){}}
